@@ -1,0 +1,144 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<robot generator="Robot 7.4.2 (Python 3.14.6 on win32)" generated="2026-07-14T21:47:31.605670" rpa="false" schemaversion="5">
+<suite id="s1" name="Cart Test" source="C:\Users\Felipe Lima\projeto-automacao-robot\tests\cart_test.robot">
+<test id="s1-t1" name="TC01- Validar quantidade de produtos no carrinho" line="12">
+<kw name="Abrir Navegador e ir até o site" owner="commom" type="SETUP">
+<kw name="New Browser" owner="Browser">
+<msg time="2026-07-14T21:47:31.829388" level="INFO">{"browser": "chromium", "headless": false, "chromiumSandbox": false, "devtools": false, "handleSIGHUP": true, "handleSIGINT": true, "handleSIGTERM": true, "slowMo": 0.0, "timeout": 30000.0, "tracesDir": "C:\\Users\\Felipe Lima\\projeto-automacao-robot\\result\\browser\\traces\\temp\\d6ef6f3a-2c28-48d5-b6ff-2af21b08fa2d"}</msg>
+<msg time="2026-07-14T21:47:31.846565" level="INFO">Starting Browser process C:\Users\Felipe Lima\AppData\Local\Programs\Python\Python314\Lib\site-packages\Browser\wrapper\index.js using at 127.0.0.1:59158</msg>
+<msg time="2026-07-14T21:47:32.537676" level="INFO">Successfully created browser with options: {"browser":"chromium","headless":false,"chromiumSandbox":false,"devtools":false,"handleSIGHUP":true,"handleSIGINT":true,"handleSIGTERM":true,"slowMo":0,"timeout":30000,"tracesDir":"C:\\Users\\Felipe Lima\\projeto-automacao-robot\\result\\browser\\traces\\temp\\d6ef6f3a-2c28-48d5-b6ff-2af21b08fa2d"}</msg>
+<arg>browser=${BROWSER}</arg>
+<arg>headless=${HEADLESS}</arg>
+<tag>BrowserControl</tag>
+<tag>Setter</tag>
+<doc>Create a new playwright Browser with specified options.</doc>
+<status status="PASS" start="2026-07-14T21:47:31.828650" elapsed="0.709797"/>
+</kw>
+<kw name="New Page" owner="Browser">
+<msg time="2026-07-14T21:47:32.876894" level="INFO">Successfully initialized new page object and opened url: https://www.saucedemo.com/</msg>
+<msg time="2026-07-14T21:47:32.876978" level="INFO">No context was open. New context was automatically opened when this page is created.</msg>
+<arg>${URL_BASE}</arg>
+<tag>BrowserControl</tag>
+<tag>Setter</tag>
+<doc>Open a new Page.</doc>
+<status status="PASS" start="2026-07-14T21:47:32.539314" elapsed="0.337825"/>
+</kw>
+<kw name="Set Browser Timeout" owner="Browser">
+<arg>${TIMEOUT}</arg>
+<tag>Config</tag>
+<tag>Setter</tag>
+<doc>Sets the timeout used by most input and getter keywords.</doc>
+<status status="PASS" start="2026-07-14T21:47:32.877361" elapsed="0.000881"/>
+</kw>
+<doc>Esta keyword abre o navegador e vai até a url do site</doc>
+<status status="PASS" start="2026-07-14T21:47:31.828028" elapsed="1.050363"/>
+</kw>
+<kw name="Preencher campo de usuário" owner="login_page">
+<kw name="Fill Text" owner="Browser">
+<msg time="2026-07-14T21:47:32.879908" level="INFO">Fills the text 'standard_user' in the given field.</msg>
+<arg>${input_username}</arg>
+<arg>${usarname}</arg>
+<tag>PageContent</tag>
+<tag>Setter</tag>
+<doc>Clears and fills the given ``txt`` into the text field found by ``selector``.</doc>
+<status status="PASS" start="2026-07-14T21:47:32.879388" elapsed="0.083276"/>
+</kw>
+<arg>standard_user</arg>
+<doc>Digita o nome do usuário no campo usarname</doc>
+<status status="PASS" start="2026-07-14T21:47:32.878869" elapsed="0.084002"/>
+</kw>
+<kw name="Preencher campo de senha" owner="login_page">
+<kw name="Fill Text" owner="Browser">
+<msg time="2026-07-14T21:47:32.964108" level="INFO">Fills the text 'secret_sauce' in the given field.</msg>
+<arg>${input_password}</arg>
+<arg>${password}</arg>
+<tag>PageContent</tag>
+<tag>Setter</tag>
+<doc>Clears and fills the given ``txt`` into the text field found by ``selector``.</doc>
+<status status="PASS" start="2026-07-14T21:47:32.963603" elapsed="0.012743"/>
+</kw>
+<arg>secret_sauce</arg>
+<doc>Digita a senha do usuário no campo password</doc>
+<status status="PASS" start="2026-07-14T21:47:32.963220" elapsed="0.013294"/>
+</kw>
+<kw name="Clicar no botão de login" owner="login_page">
+<kw name="Click" owner="Browser">
+<msg time="2026-07-14T21:47:32.978003" level="INFO">Clicks the element 'xpath=//input[@data-test="login-button"]'.</msg>
+<arg>${btn_login}</arg>
+<tag>PageContent</tag>
+<tag>Setter</tag>
+<doc>Simulates mouse click on the element found by ``selector``.</doc>
+<status status="PASS" start="2026-07-14T21:47:32.977449" elapsed="0.075610"/>
+</kw>
+<doc>Essa keyword executa a ação de clique no botão de login</doc>
+<status status="PASS" start="2026-07-14T21:47:32.976970" elapsed="0.076420"/>
+</kw>
+<kw name="Validar produto e adicionar no carrinho" owner="cart_page">
+<kw name="Get Text" owner="Browser">
+<msg time="2026-07-14T21:47:33.079382" level="INFO">Text: ['$29.99']</msg>
+<arg>${PRICE_BACKPACK}</arg>
+<arg>==</arg>
+<arg>$29.99</arg>
+<tag>Assertion</tag>
+<tag>Getter</tag>
+<tag>PageContent</tag>
+<doc>Returns text attribute of the element found by ``selector``.</doc>
+<status status="PASS" start="2026-07-14T21:47:33.054997" elapsed="0.024528"/>
+</kw>
+<kw name="Click" owner="Browser">
+<msg time="2026-07-14T21:47:33.080279" level="INFO">Clicks the element 'css=#add-to-cart-sauce-labs-backpack'.</msg>
+<arg>${ADD_BACKPACK}</arg>
+<tag>PageContent</tag>
+<tag>Setter</tag>
+<doc>Simulates mouse click on the element found by ``selector``.</doc>
+<status status="PASS" start="2026-07-14T21:47:33.079726" elapsed="0.018417"/>
+</kw>
+<doc>Essa keyword vai validar o nome do produto e incluir no carrinho</doc>
+<status status="PASS" start="2026-07-14T21:47:33.054094" elapsed="0.044227"/>
+</kw>
+<kw name="Validar quantidade de itens no carrinho" owner="cart_page">
+<kw name="Get Text" owner="Browser">
+<msg time="2026-07-14T21:47:33.110657" level="INFO">Text: ['1']</msg>
+<arg>${CART_COUNTER}</arg>
+<arg>==</arg>
+<arg>${qtd_prodcarrinho}</arg>
+<tag>Assertion</tag>
+<tag>Getter</tag>
+<tag>PageContent</tag>
+<doc>Returns text attribute of the element found by ``selector``.</doc>
+<status status="PASS" start="2026-07-14T21:47:33.099236" elapsed="0.011543"/>
+</kw>
+<arg>1</arg>
+<doc>Valida quantidade de itens no carrinho</doc>
+<status status="PASS" start="2026-07-14T21:47:33.098639" elapsed="0.012263"/>
+</kw>
+<kw name="Fechar Navegador" owner="commom" type="TEARDOWN">
+<kw name="Close Browser" owner="Browser">
+<msg time="2026-07-14T21:47:33.273605" level="INFO">Closed browser</msg>
+<tag>BrowserControl</tag>
+<tag>Setter</tag>
+<doc>Closes the current browser.</doc>
+<status status="PASS" start="2026-07-14T21:47:33.111849" elapsed="0.161920"/>
+</kw>
+<doc>Essa keyword fecha o navegador do teste</doc>
+<status status="PASS" start="2026-07-14T21:47:33.111397" elapsed="0.162486"/>
+</kw>
+<doc>Valida quantidade de produtos no carrinho</doc>
+<status status="PASS" start="2026-07-14T21:47:31.827183" elapsed="1.446866"/>
+</test>
+<doc>Testes do fluxo de carrinho</doc>
+<status status="PASS" start="2026-07-14T21:47:31.607078" elapsed="1.670518"/>
+</suite>
+<statistics>
+<total>
+<stat pass="1" fail="0" skip="0">All Tests</stat>
+</total>
+<tag>
+</tag>
+<suite>
+<stat name="Cart Test" id="s1" pass="1" fail="0" skip="0">Cart Test</stat>
+</suite>
+</statistics>
+<errors>
+</errors>
+</robot>

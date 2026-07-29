@@ -1,0 +1,491 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<robot generator="Robot 7.4.2 (Python 3.14.6 on win32)" generated="2026-07-27T22:27:51.285171" rpa="false" schemaversion="5">
+<suite id="s1" name="Login Teste" source="C:\Users\Felipe Lima\projeto-automacao-robot\tests\login_teste.robot">
+<test id="s1-t1" name="TC01 - Validar login com sucesso" line="15">
+<kw name="Abrir Navegador e ir até o site" owner="commom" type="SETUP">
+<kw name="New Browser" owner="Browser">
+<msg time="2026-07-27T22:27:51.548933" level="INFO">{"browser": "chromium", "headless": false, "chromiumSandbox": false, "devtools": false, "handleSIGHUP": true, "handleSIGINT": true, "handleSIGTERM": true, "slowMo": 0.0, "timeout": 30000.0, "tracesDir": "C:\\Users\\Felipe Lima\\projeto-automacao-robot\\results\\browser\\traces\\temp\\d73dfdf3-b03b-4051-a325-754d7486d612"}</msg>
+<msg time="2026-07-27T22:27:51.573243" level="INFO">Starting Browser process C:\Users\Felipe Lima\AppData\Local\Programs\Python\Python314\Lib\site-packages\Browser\wrapper\index.js using at 127.0.0.1:64119</msg>
+<msg time="2026-07-27T22:27:52.302726" level="INFO">Successfully created browser with options: {"browser":"chromium","headless":false,"chromiumSandbox":false,"devtools":false,"handleSIGHUP":true,"handleSIGINT":true,"handleSIGTERM":true,"slowMo":0,"timeout":30000,"tracesDir":"C:\\Users\\Felipe Lima\\projeto-automacao-robot\\results\\browser\\traces\\temp\\d73dfdf3-b03b-4051-a325-754d7486d612"}</msg>
+<arg>browser=${BROWSER}</arg>
+<arg>headless=${HEADLESS}</arg>
+<tag>BrowserControl</tag>
+<tag>Setter</tag>
+<doc>Create a new playwright Browser with specified options.</doc>
+<status status="PASS" start="2026-07-27T22:27:51.548111" elapsed="0.754968"/>
+</kw>
+<kw name="New Page" owner="Browser">
+<msg time="2026-07-27T22:27:52.662736" level="INFO">Successfully initialized new page object and opened url: https://www.saucedemo.com/</msg>
+<msg time="2026-07-27T22:27:52.662857" level="INFO">No context was open. New context was automatically opened when this page is created.</msg>
+<arg>${URL_BASE}</arg>
+<tag>BrowserControl</tag>
+<tag>Setter</tag>
+<doc>Open a new Page.</doc>
+<status status="PASS" start="2026-07-27T22:27:52.304644" elapsed="0.358432"/>
+</kw>
+<kw name="Set Browser Timeout" owner="Browser">
+<arg>${TIMEOUT}</arg>
+<tag>Config</tag>
+<tag>Setter</tag>
+<doc>Sets the timeout used by most input and getter keywords.</doc>
+<status status="PASS" start="2026-07-27T22:27:52.663350" elapsed="0.000864"/>
+</kw>
+<doc>Esta keyword abre o navegador e vai até a url do site</doc>
+<status status="PASS" start="2026-07-27T22:27:51.547448" elapsed="1.116890"/>
+</kw>
+<kw name="Preencher campo de usuário" owner="login_page">
+<kw name="Fill Text" owner="Browser">
+<msg time="2026-07-27T22:27:52.665750" level="INFO">Fills the text 'standard_user' in the given field.</msg>
+<arg>${input_username}</arg>
+<arg>${usarname}</arg>
+<tag>PageContent</tag>
+<tag>Setter</tag>
+<doc>Clears and fills the given ``txt`` into the text field found by ``selector``.</doc>
+<status status="PASS" start="2026-07-27T22:27:52.665171" elapsed="0.049632"/>
+</kw>
+<arg>standard_user</arg>
+<doc>Digita o nome do usuário no campo usarname</doc>
+<status status="PASS" start="2026-07-27T22:27:52.664698" elapsed="0.050265"/>
+</kw>
+<kw name="Preencher campo de senha" owner="login_page">
+<kw name="Fill Text" owner="Browser">
+<msg time="2026-07-27T22:27:52.716146" level="INFO">Fills the text 'secret_sauce' in the given field.</msg>
+<arg>${input_password}</arg>
+<arg>${password}</arg>
+<tag>PageContent</tag>
+<tag>Setter</tag>
+<doc>Clears and fills the given ``txt`` into the text field found by ``selector``.</doc>
+<status status="PASS" start="2026-07-27T22:27:52.715679" elapsed="0.010795"/>
+</kw>
+<arg>secret_sauce</arg>
+<doc>Digita a senha do usuário no campo password</doc>
+<status status="PASS" start="2026-07-27T22:27:52.715295" elapsed="0.011317"/>
+</kw>
+<kw name="Clicar no botão de login" owner="login_page">
+<kw name="Click" owner="Browser">
+<msg time="2026-07-27T22:27:52.728078" level="INFO">Clicks the element 'xpath=//input[@data-test="login-button"]'.</msg>
+<arg>${btn_login}</arg>
+<tag>PageContent</tag>
+<tag>Setter</tag>
+<doc>Simulates mouse click on the element found by ``selector``.</doc>
+<status status="PASS" start="2026-07-27T22:27:52.727432" elapsed="0.130595"/>
+</kw>
+<doc>Essa keyword executa a ação de clique no botão de login</doc>
+<status status="PASS" start="2026-07-27T22:27:52.726957" elapsed="0.131207"/>
+</kw>
+<kw name="Validar se o login foi efetuado com sucesso" owner="login_page">
+<kw name="Wait For Elements State" owner="Browser">
+<msg time="2026-07-27T22:27:52.864780" level="INFO">Waited for Element with selector xpath=//span[@data-test="title"] at state visible</msg>
+<arg>${tit_homepage}</arg>
+<arg>visible</arg>
+<arg>${TIMEOUT}</arg>
+<tag>PageContent</tag>
+<tag>Wait</tag>
+<doc>Waits for the element found by ``selector`` to satisfy state option.</doc>
+<status status="PASS" start="2026-07-27T22:27:52.858864" elapsed="0.006098"/>
+</kw>
+<doc>Essa keyword verifica o título da pagina inicial/area logada, para garantir que o login foi feito com sucesso</doc>
+<status status="PASS" start="2026-07-27T22:27:52.858497" elapsed="0.006588"/>
+</kw>
+<kw name="Fechar Navegador" owner="commom" type="TEARDOWN">
+<kw name="Close Browser" owner="Browser">
+<msg time="2026-07-27T22:27:53.031029" level="INFO">Closed browser</msg>
+<tag>BrowserControl</tag>
+<tag>Setter</tag>
+<doc>Closes the current browser.</doc>
+<status status="PASS" start="2026-07-27T22:27:52.865843" elapsed="0.165350"/>
+</kw>
+<doc>Essa keyword fecha o navegador do teste</doc>
+<status status="PASS" start="2026-07-27T22:27:52.865457" elapsed="0.165844"/>
+</kw>
+<doc>Teste para validar se o login será efetuado com sucesso</doc>
+<status status="PASS" start="2026-07-27T22:27:51.546655" elapsed="1.484804"/>
+</test>
+<test id="s1-t2" name="TC02 - Login com usuário inválido" line="23">
+<kw name="Abrir Navegador e ir até o site" owner="commom" type="SETUP">
+<kw name="New Browser" owner="Browser">
+<msg time="2026-07-27T22:27:53.039499" level="INFO">{"browser": "chromium", "headless": false, "chromiumSandbox": false, "devtools": false, "handleSIGHUP": true, "handleSIGINT": true, "handleSIGTERM": true, "slowMo": 0.0, "timeout": 30000.0, "tracesDir": "C:\\Users\\Felipe Lima\\projeto-automacao-robot\\results\\browser\\traces\\temp\\24001e55-ec8b-4408-8366-adab7c884dc8"}</msg>
+<msg time="2026-07-27T22:27:53.208272" level="INFO">Successfully created browser with options: {"browser":"chromium","headless":false,"chromiumSandbox":false,"devtools":false,"handleSIGHUP":true,"handleSIGINT":true,"handleSIGTERM":true,"slowMo":0,"timeout":30000,"tracesDir":"C:\\Users\\Felipe Lima\\projeto-automacao-robot\\results\\browser\\traces\\temp\\24001e55-ec8b-4408-8366-adab7c884dc8"}</msg>
+<arg>browser=${BROWSER}</arg>
+<arg>headless=${HEADLESS}</arg>
+<tag>BrowserControl</tag>
+<tag>Setter</tag>
+<doc>Create a new playwright Browser with specified options.</doc>
+<status status="PASS" start="2026-07-27T22:27:53.038794" elapsed="0.169741"/>
+</kw>
+<kw name="New Page" owner="Browser">
+<msg time="2026-07-27T22:27:53.548472" level="INFO">Successfully initialized new page object and opened url: https://www.saucedemo.com/</msg>
+<msg time="2026-07-27T22:27:53.548557" level="INFO">No context was open. New context was automatically opened when this page is created.</msg>
+<arg>${URL_BASE}</arg>
+<tag>BrowserControl</tag>
+<tag>Setter</tag>
+<doc>Open a new Page.</doc>
+<status status="PASS" start="2026-07-27T22:27:53.208785" elapsed="0.339908"/>
+</kw>
+<kw name="Set Browser Timeout" owner="Browser">
+<arg>${TIMEOUT}</arg>
+<tag>Config</tag>
+<tag>Setter</tag>
+<doc>Sets the timeout used by most input and getter keywords.</doc>
+<status status="PASS" start="2026-07-27T22:27:53.548876" elapsed="0.000668"/>
+</kw>
+<doc>Esta keyword abre o navegador e vai até a url do site</doc>
+<status status="PASS" start="2026-07-27T22:27:53.038392" elapsed="0.511256"/>
+</kw>
+<kw name="Preencher campo de usuário" owner="login_page">
+<kw name="Fill Text" owner="Browser">
+<msg time="2026-07-27T22:27:53.550959" level="INFO">Fills the text 'standart_' in the given field.</msg>
+<arg>${input_username}</arg>
+<arg>${usarname}</arg>
+<tag>PageContent</tag>
+<tag>Setter</tag>
+<doc>Clears and fills the given ``txt`` into the text field found by ``selector``.</doc>
+<status status="PASS" start="2026-07-27T22:27:53.550403" elapsed="0.062521"/>
+</kw>
+<arg>standart_</arg>
+<doc>Digita o nome do usuário no campo usarname</doc>
+<status status="PASS" start="2026-07-27T22:27:53.549995" elapsed="0.063087"/>
+</kw>
+<kw name="Preencher campo de senha" owner="login_page">
+<kw name="Fill Text" owner="Browser">
+<msg time="2026-07-27T22:27:53.614337" level="INFO">Fills the text 'secret_sauce' in the given field.</msg>
+<arg>${input_password}</arg>
+<arg>${password}</arg>
+<tag>PageContent</tag>
+<tag>Setter</tag>
+<doc>Clears and fills the given ``txt`` into the text field found by ``selector``.</doc>
+<status status="PASS" start="2026-07-27T22:27:53.613862" elapsed="0.010092"/>
+</kw>
+<arg>secret_sauce</arg>
+<doc>Digita a senha do usuário no campo password</doc>
+<status status="PASS" start="2026-07-27T22:27:53.613414" elapsed="0.010673"/>
+</kw>
+<kw name="Clicar no botão de login" owner="login_page">
+<kw name="Click" owner="Browser">
+<msg time="2026-07-27T22:27:53.626199" level="INFO">Clicks the element 'xpath=//input[@data-test="login-button"]'.</msg>
+<arg>${btn_login}</arg>
+<tag>PageContent</tag>
+<tag>Setter</tag>
+<doc>Simulates mouse click on the element found by ``selector``.</doc>
+<status status="PASS" start="2026-07-27T22:27:53.625026" elapsed="0.063442"/>
+</kw>
+<doc>Essa keyword executa a ação de clique no botão de login</doc>
+<status status="PASS" start="2026-07-27T22:27:53.624463" elapsed="0.064141"/>
+</kw>
+<kw name="Validar mensagem de erro" owner="login_page">
+<kw name="Get Text" owner="Browser">
+<msg time="2026-07-27T22:27:53.714107" level="INFO">Text: ['Epic sadface: Username and password do not match any user in this service']</msg>
+<arg>${msg_error}</arg>
+<arg>==</arg>
+<arg>${mensagem_esperada}</arg>
+<tag>Assertion</tag>
+<tag>Getter</tag>
+<tag>PageContent</tag>
+<doc>Returns text attribute of the element found by ``selector``.</doc>
+<status status="PASS" start="2026-07-27T22:27:53.689279" elapsed="0.024949"/>
+</kw>
+<arg>Epic sadface: Username and password do not match any user in this service</arg>
+<doc>Essa keyword valida se as mensagens de erro são condizentes</doc>
+<status status="PASS" start="2026-07-27T22:27:53.688901" elapsed="0.025440"/>
+</kw>
+<kw name="Fechar Navegador" owner="commom" type="TEARDOWN">
+<kw name="Close Browser" owner="Browser">
+<msg time="2026-07-27T22:27:53.861732" level="INFO">Closed browser</msg>
+<tag>BrowserControl</tag>
+<tag>Setter</tag>
+<doc>Closes the current browser.</doc>
+<status status="PASS" start="2026-07-27T22:27:53.715227" elapsed="0.146668"/>
+</kw>
+<doc>Essa keyword fecha o navegador do teste</doc>
+<status status="PASS" start="2026-07-27T22:27:53.714804" elapsed="0.147200"/>
+</kw>
+<status status="PASS" start="2026-07-27T22:27:53.035473" elapsed="0.826679"/>
+</test>
+<test id="s1-t3" name="TC03 - Login com senha inválida" line="30">
+<kw name="Abrir Navegador e ir até o site" owner="commom" type="SETUP">
+<kw name="New Browser" owner="Browser">
+<msg time="2026-07-27T22:27:53.867786" level="INFO">{"browser": "chromium", "headless": false, "chromiumSandbox": false, "devtools": false, "handleSIGHUP": true, "handleSIGINT": true, "handleSIGTERM": true, "slowMo": 0.0, "timeout": 30000.0, "tracesDir": "C:\\Users\\Felipe Lima\\projeto-automacao-robot\\results\\browser\\traces\\temp\\727ce519-7f7c-43cc-8ff8-728c4ac3213e"}</msg>
+<msg time="2026-07-27T22:27:54.048765" level="INFO">Successfully created browser with options: {"browser":"chromium","headless":false,"chromiumSandbox":false,"devtools":false,"handleSIGHUP":true,"handleSIGINT":true,"handleSIGTERM":true,"slowMo":0,"timeout":30000,"tracesDir":"C:\\Users\\Felipe Lima\\projeto-automacao-robot\\results\\browser\\traces\\temp\\727ce519-7f7c-43cc-8ff8-728c4ac3213e"}</msg>
+<arg>browser=${BROWSER}</arg>
+<arg>headless=${HEADLESS}</arg>
+<tag>BrowserControl</tag>
+<tag>Setter</tag>
+<doc>Create a new playwright Browser with specified options.</doc>
+<status status="PASS" start="2026-07-27T22:27:53.867015" elapsed="0.184200"/>
+</kw>
+<kw name="New Page" owner="Browser">
+<msg time="2026-07-27T22:27:54.473955" level="INFO">Successfully initialized new page object and opened url: https://www.saucedemo.com/</msg>
+<msg time="2026-07-27T22:27:54.474041" level="INFO">No context was open. New context was automatically opened when this page is created.</msg>
+<arg>${URL_BASE}</arg>
+<tag>BrowserControl</tag>
+<tag>Setter</tag>
+<doc>Open a new Page.</doc>
+<status status="PASS" start="2026-07-27T22:27:54.052141" elapsed="0.422042"/>
+</kw>
+<kw name="Set Browser Timeout" owner="Browser">
+<arg>${TIMEOUT}</arg>
+<tag>Config</tag>
+<tag>Setter</tag>
+<doc>Sets the timeout used by most input and getter keywords.</doc>
+<status status="PASS" start="2026-07-27T22:27:54.474368" elapsed="0.000701"/>
+</kw>
+<doc>Esta keyword abre o navegador e vai até a url do site</doc>
+<status status="PASS" start="2026-07-27T22:27:53.866638" elapsed="0.608520"/>
+</kw>
+<kw name="Preencher campo de usuário" owner="login_page">
+<kw name="Fill Text" owner="Browser">
+<msg time="2026-07-27T22:27:54.476334" level="INFO">Fills the text 'standard_user' in the given field.</msg>
+<arg>${input_username}</arg>
+<arg>${usarname}</arg>
+<tag>PageContent</tag>
+<tag>Setter</tag>
+<doc>Clears and fills the given ``txt`` into the text field found by ``selector``.</doc>
+<status status="PASS" start="2026-07-27T22:27:54.475887" elapsed="0.074553"/>
+</kw>
+<arg>standard_user</arg>
+<doc>Digita o nome do usuário no campo usarname</doc>
+<status status="PASS" start="2026-07-27T22:27:54.475494" elapsed="0.075093"/>
+</kw>
+<kw name="Preencher campo de senha" owner="login_page">
+<kw name="Fill Text" owner="Browser">
+<msg time="2026-07-27T22:27:54.552410" level="INFO">Fills the text '12345' in the given field.</msg>
+<arg>${input_password}</arg>
+<arg>${password}</arg>
+<tag>PageContent</tag>
+<tag>Setter</tag>
+<doc>Clears and fills the given ``txt`` into the text field found by ``selector``.</doc>
+<status status="PASS" start="2026-07-27T22:27:54.551408" elapsed="0.012841"/>
+</kw>
+<arg>12345</arg>
+<doc>Digita a senha do usuário no campo password</doc>
+<status status="PASS" start="2026-07-27T22:27:54.550949" elapsed="0.013437"/>
+</kw>
+<kw name="Clicar no botão de login" owner="login_page">
+<kw name="Click" owner="Browser">
+<msg time="2026-07-27T22:27:54.565544" level="INFO">Clicks the element 'xpath=//input[@data-test="login-button"]'.</msg>
+<arg>${btn_login}</arg>
+<tag>PageContent</tag>
+<tag>Setter</tag>
+<doc>Simulates mouse click on the element found by ``selector``.</doc>
+<status status="PASS" start="2026-07-27T22:27:54.565099" elapsed="0.086627"/>
+</kw>
+<doc>Essa keyword executa a ação de clique no botão de login</doc>
+<status status="PASS" start="2026-07-27T22:27:54.564728" elapsed="0.087199"/>
+</kw>
+<kw name="Validar mensagem de erro" owner="login_page">
+<kw name="Get Text" owner="Browser">
+<msg time="2026-07-27T22:27:54.676446" level="INFO">Text: ['Epic sadface: Username and password do not match any user in this service']</msg>
+<arg>${msg_error}</arg>
+<arg>==</arg>
+<arg>${mensagem_esperada}</arg>
+<tag>Assertion</tag>
+<tag>Getter</tag>
+<tag>PageContent</tag>
+<doc>Returns text attribute of the element found by ``selector``.</doc>
+<status status="PASS" start="2026-07-27T22:27:54.653125" elapsed="0.023441"/>
+</kw>
+<arg>Epic sadface: Username and password do not match any user in this service</arg>
+<doc>Essa keyword valida se as mensagens de erro são condizentes</doc>
+<status status="PASS" start="2026-07-27T22:27:54.652413" elapsed="0.024270"/>
+</kw>
+<kw name="Fechar Navegador" owner="commom" type="TEARDOWN">
+<kw name="Close Browser" owner="Browser">
+<msg time="2026-07-27T22:27:54.833308" level="INFO">Closed browser</msg>
+<tag>BrowserControl</tag>
+<tag>Setter</tag>
+<doc>Closes the current browser.</doc>
+<status status="PASS" start="2026-07-27T22:27:54.677418" elapsed="0.156194"/>
+</kw>
+<doc>Essa keyword fecha o navegador do teste</doc>
+<status status="PASS" start="2026-07-27T22:27:54.677060" elapsed="0.156748"/>
+</kw>
+<status status="PASS" start="2026-07-27T22:27:53.864589" elapsed="0.969421"/>
+</test>
+<test id="s1-t4" name="TC04 - Usuário não preenche senha" line="37">
+<kw name="Abrir Navegador e ir até o site" owner="commom" type="SETUP">
+<kw name="New Browser" owner="Browser">
+<msg time="2026-07-27T22:27:54.844065" level="INFO">{"browser": "chromium", "headless": false, "chromiumSandbox": false, "devtools": false, "handleSIGHUP": true, "handleSIGINT": true, "handleSIGTERM": true, "slowMo": 0.0, "timeout": 30000.0, "tracesDir": "C:\\Users\\Felipe Lima\\projeto-automacao-robot\\results\\browser\\traces\\temp\\9d4dab22-76a0-4ed5-8af6-326b8fc02e73"}</msg>
+<msg time="2026-07-27T22:27:55.011507" level="INFO">Successfully created browser with options: {"browser":"chromium","headless":false,"chromiumSandbox":false,"devtools":false,"handleSIGHUP":true,"handleSIGINT":true,"handleSIGTERM":true,"slowMo":0,"timeout":30000,"tracesDir":"C:\\Users\\Felipe Lima\\projeto-automacao-robot\\results\\browser\\traces\\temp\\9d4dab22-76a0-4ed5-8af6-326b8fc02e73"}</msg>
+<arg>browser=${BROWSER}</arg>
+<arg>headless=${HEADLESS}</arg>
+<tag>BrowserControl</tag>
+<tag>Setter</tag>
+<doc>Create a new playwright Browser with specified options.</doc>
+<status status="PASS" start="2026-07-27T22:27:54.843032" elapsed="0.170392"/>
+</kw>
+<kw name="New Page" owner="Browser">
+<msg time="2026-07-27T22:27:55.455790" level="INFO">Successfully initialized new page object and opened url: https://www.saucedemo.com/</msg>
+<msg time="2026-07-27T22:27:55.455870" level="INFO">No context was open. New context was automatically opened when this page is created.</msg>
+<arg>${URL_BASE}</arg>
+<tag>BrowserControl</tag>
+<tag>Setter</tag>
+<doc>Open a new Page.</doc>
+<status status="PASS" start="2026-07-27T22:27:55.014236" elapsed="0.441770"/>
+</kw>
+<kw name="Set Browser Timeout" owner="Browser">
+<arg>${TIMEOUT}</arg>
+<tag>Config</tag>
+<tag>Setter</tag>
+<doc>Sets the timeout used by most input and getter keywords.</doc>
+<status status="PASS" start="2026-07-27T22:27:55.456180" elapsed="0.000596"/>
+</kw>
+<doc>Esta keyword abre o navegador e vai até a url do site</doc>
+<status status="PASS" start="2026-07-27T22:27:54.842561" elapsed="0.614292"/>
+</kw>
+<kw name="Preencher campo de usuário" owner="login_page">
+<kw name="Fill Text" owner="Browser">
+<msg time="2026-07-27T22:27:55.458073" level="INFO">Fills the text 'standard_user' in the given field.</msg>
+<arg>${input_username}</arg>
+<arg>${usarname}</arg>
+<tag>PageContent</tag>
+<tag>Setter</tag>
+<doc>Clears and fills the given ``txt`` into the text field found by ``selector``.</doc>
+<status status="PASS" start="2026-07-27T22:27:55.457608" elapsed="0.064308"/>
+</kw>
+<arg>standard_user</arg>
+<doc>Digita o nome do usuário no campo usarname</doc>
+<status status="PASS" start="2026-07-27T22:27:55.457161" elapsed="0.064924"/>
+</kw>
+<kw name="Clicar no botão de login" owner="login_page">
+<kw name="Click" owner="Browser">
+<msg time="2026-07-27T22:27:55.523447" level="INFO">Clicks the element 'xpath=//input[@data-test="login-button"]'.</msg>
+<arg>${btn_login}</arg>
+<tag>PageContent</tag>
+<tag>Setter</tag>
+<doc>Simulates mouse click on the element found by ``selector``.</doc>
+<status status="PASS" start="2026-07-27T22:27:55.522846" elapsed="0.063646"/>
+</kw>
+<doc>Essa keyword executa a ação de clique no botão de login</doc>
+<status status="PASS" start="2026-07-27T22:27:55.522422" elapsed="0.064414"/>
+</kw>
+<kw name="Validar mensagem de erro" owner="login_page">
+<kw name="Get Text" owner="Browser">
+<msg time="2026-07-27T22:27:55.609444" level="INFO">Text: ['Epic sadface: Password is required']</msg>
+<arg>${msg_error}</arg>
+<arg>==</arg>
+<arg>${mensagem_esperada}</arg>
+<tag>Assertion</tag>
+<tag>Getter</tag>
+<tag>PageContent</tag>
+<doc>Returns text attribute of the element found by ``selector``.</doc>
+<status status="PASS" start="2026-07-27T22:27:55.588293" elapsed="0.021267"/>
+</kw>
+<arg>Epic sadface: Password is required</arg>
+<doc>Essa keyword valida se as mensagens de erro são condizentes</doc>
+<status status="PASS" start="2026-07-27T22:27:55.587628" elapsed="0.022046"/>
+</kw>
+<kw name="Fechar Navegador" owner="commom" type="TEARDOWN">
+<kw name="Close Browser" owner="Browser">
+<msg time="2026-07-27T22:27:55.759862" level="INFO">Closed browser</msg>
+<tag>BrowserControl</tag>
+<tag>Setter</tag>
+<doc>Closes the current browser.</doc>
+<status status="PASS" start="2026-07-27T22:27:55.610465" elapsed="0.149600"/>
+</kw>
+<doc>Essa keyword fecha o navegador do teste</doc>
+<status status="PASS" start="2026-07-27T22:27:55.610049" elapsed="0.150130"/>
+</kw>
+<status status="PASS" start="2026-07-27T22:27:54.838774" elapsed="0.921564"/>
+</test>
+<test id="s1-t5" name="TC05 - Usuário não preenche username" line="42">
+<kw name="Abrir Navegador e ir até o site" owner="commom" type="SETUP">
+<kw name="New Browser" owner="Browser">
+<msg time="2026-07-27T22:27:55.765652" level="INFO">{"browser": "chromium", "headless": false, "chromiumSandbox": false, "devtools": false, "handleSIGHUP": true, "handleSIGINT": true, "handleSIGTERM": true, "slowMo": 0.0, "timeout": 30000.0, "tracesDir": "C:\\Users\\Felipe Lima\\projeto-automacao-robot\\results\\browser\\traces\\temp\\56e10145-e486-40fc-951d-c1a7ade03704"}</msg>
+<msg time="2026-07-27T22:27:55.948045" level="INFO">Successfully created browser with options: {"browser":"chromium","headless":false,"chromiumSandbox":false,"devtools":false,"handleSIGHUP":true,"handleSIGINT":true,"handleSIGTERM":true,"slowMo":0,"timeout":30000,"tracesDir":"C:\\Users\\Felipe Lima\\projeto-automacao-robot\\results\\browser\\traces\\temp\\56e10145-e486-40fc-951d-c1a7ade03704"}</msg>
+<arg>browser=${BROWSER}</arg>
+<arg>headless=${HEADLESS}</arg>
+<tag>BrowserControl</tag>
+<tag>Setter</tag>
+<doc>Create a new playwright Browser with specified options.</doc>
+<status status="PASS" start="2026-07-27T22:27:55.764992" elapsed="0.183426"/>
+</kw>
+<kw name="New Page" owner="Browser">
+<msg time="2026-07-27T22:27:56.394302" level="INFO">Successfully initialized new page object and opened url: https://www.saucedemo.com/</msg>
+<msg time="2026-07-27T22:27:56.394388" level="INFO">No context was open. New context was automatically opened when this page is created.</msg>
+<arg>${URL_BASE}</arg>
+<tag>BrowserControl</tag>
+<tag>Setter</tag>
+<doc>Open a new Page.</doc>
+<status status="PASS" start="2026-07-27T22:27:55.948752" elapsed="0.445800"/>
+</kw>
+<kw name="Set Browser Timeout" owner="Browser">
+<arg>${TIMEOUT}</arg>
+<tag>Config</tag>
+<tag>Setter</tag>
+<doc>Sets the timeout used by most input and getter keywords.</doc>
+<status status="PASS" start="2026-07-27T22:27:56.394740" elapsed="0.000666"/>
+</kw>
+<doc>Esta keyword abre o navegador e vai até a url do site</doc>
+<status status="PASS" start="2026-07-27T22:27:55.764655" elapsed="0.630857"/>
+</kw>
+<kw name="Preencher campo de senha" owner="login_page">
+<kw name="Fill Text" owner="Browser">
+<msg time="2026-07-27T22:27:56.396840" level="INFO">Fills the text 'secret_sauce' in the given field.</msg>
+<arg>${input_password}</arg>
+<arg>${password}</arg>
+<tag>PageContent</tag>
+<tag>Setter</tag>
+<doc>Clears and fills the given ``txt`` into the text field found by ``selector``.</doc>
+<status status="PASS" start="2026-07-27T22:27:56.396300" elapsed="0.064594"/>
+</kw>
+<arg>secret_sauce</arg>
+<doc>Digita a senha do usuário no campo password</doc>
+<status status="PASS" start="2026-07-27T22:27:56.395855" elapsed="0.065173"/>
+</kw>
+<kw name="Clicar no botão de login" owner="login_page">
+<kw name="Click" owner="Browser">
+<msg time="2026-07-27T22:27:56.462088" level="INFO">Clicks the element 'xpath=//input[@data-test="login-button"]'.</msg>
+<arg>${btn_login}</arg>
+<tag>PageContent</tag>
+<tag>Setter</tag>
+<doc>Simulates mouse click on the element found by ``selector``.</doc>
+<status status="PASS" start="2026-07-27T22:27:56.461648" elapsed="0.053481"/>
+</kw>
+<doc>Essa keyword executa a ação de clique no botão de login</doc>
+<status status="PASS" start="2026-07-27T22:27:56.461323" elapsed="0.053966"/>
+</kw>
+<kw name="Validar mensagem de erro" owner="login_page">
+<kw name="Get Text" owner="Browser">
+<msg time="2026-07-27T22:27:56.544724" level="INFO">Text: ['Epic sadface: Username is required']</msg>
+<arg>${msg_error}</arg>
+<arg>==</arg>
+<arg>${mensagem_esperada}</arg>
+<tag>Assertion</tag>
+<tag>Getter</tag>
+<tag>PageContent</tag>
+<doc>Returns text attribute of the element found by ``selector``.</doc>
+<status status="PASS" start="2026-07-27T22:27:56.516046" elapsed="0.028826"/>
+</kw>
+<arg>Epic sadface: Username is required</arg>
+<doc>Essa keyword valida se as mensagens de erro são condizentes</doc>
+<status status="PASS" start="2026-07-27T22:27:56.515611" elapsed="0.029406"/>
+</kw>
+<kw name="Fechar Navegador" owner="commom" type="TEARDOWN">
+<kw name="Close Browser" owner="Browser">
+<msg time="2026-07-27T22:27:56.705608" level="INFO">Closed browser</msg>
+<tag>BrowserControl</tag>
+<tag>Setter</tag>
+<doc>Closes the current browser.</doc>
+<status status="PASS" start="2026-07-27T22:27:56.546337" elapsed="0.159453"/>
+</kw>
+<doc>Essa keyword fecha o navegador do teste</doc>
+<status status="PASS" start="2026-07-27T22:27:56.545638" elapsed="0.160262"/>
+</kw>
+<status status="PASS" start="2026-07-27T22:27:55.762681" elapsed="0.943371"/>
+</test>
+<doc>Pasta de testes referente a tela de login</doc>
+<status status="PASS" start="2026-07-27T22:27:51.286498" elapsed="5.422133"/>
+</suite>
+<statistics>
+<total>
+<stat pass="5" fail="0" skip="0">All Tests</stat>
+</total>
+<tag>
+</tag>
+<suite>
+<stat name="Login Teste" id="s1" pass="5" fail="0" skip="0">Login Teste</stat>
+</suite>
+</statistics>
+<errors>
+</errors>
+</robot>
